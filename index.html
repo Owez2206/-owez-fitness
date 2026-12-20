@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OWEZ FITNESS</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d0b;color:white;font-family:Arial;padding:22px}
+h1{font-size:27px;margin-bottom:5px}
+p{color:#9ba99f}
+.card{background:#151d18;border:1px solid #26372b;border-radius:20px;padding:20px;margin:15px 0}
+.green{color:#65ed91}
+button{width:100%;padding:17px;margin:7px 0;background:#1e3024;color:white;border:1px solid #34543d;border-radius:14px;font-size:16px}
+button:active{background:#285c37}
+.progress{height:9px;background:#26352b;border-radius:10px;overflow:hidden}
+.bar{height:100%;width:0;background:#65ed91}
+</style>
+</head>
+<body>
+<h1>OWEZ <span class="green">FITNESS</span></h1>
+<p>Твой путь к силе начинается здесь.</p>
+
+<div class="card">
+<p>🔥 ТВОЙ ПРОГРЕСС</p>
+<h2 id="count">0 / 3</h2>
+<div class="progress"><div class="bar" id="bar"></div></div>
+</div>
+
+<div class="card">
+<h3>🏋️ Тренировка дня</h3>
+<button onclick="done(this)">Отжимания от стены</button>
+<button onclick="done(this)">Приседания</button>
+<button onclick="done(this)">Упражнение «птица-собака»</button>
+</div>
+
+<div class="card">
+<h3>💧 Вода</h3>
+<h2 id="water">0 стаканов</h2>
+<button onclick="addWater()">+ Добавить стакан</button>
+</div>
+
+<div class="card">
+<h3>⭐ МОЯ МОТИВАЦИЯ</h3>
+<p>Каждый маленький шаг приближает тебя к цели!</p>
+</div>
+
+<script>
+const tg=window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+let completed=0, water=0;
+function done(btn){
+ if(btn.dataset.done)return;
+ btn.dataset.done="1";
+ btn.innerText="✅ "+btn.innerText;
+ completed++;
+ document.getElementById("count").innerText=completed+" / 3";
+ document.getElementById("bar").style.width=(completed/3*100)+"%";
+}
+function addWater(){
+ water++;
+ document.getElementById("water").innerText=water+" стаканов";
+}
+</script>
+</body>
+</html>
