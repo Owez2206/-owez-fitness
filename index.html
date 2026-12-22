@@ -76,7 +76,13 @@ let completed=Array.isArray(saved.completed)?saved.completed:[];
 let water=Number.isFinite(saved.water)?saved.water:0;
 
 function save(){
- localStorage.setItem(storageKey,JSON.stringify({completed,water}));
+ const data=JSON.stringify({completed,water});
+ localStorage.setItem(storageKey,data);
+ if(tg?.CloudStorage){
+  tg.CloudStorage.setItem(storageKey,data,err=>{
+   if(err)console.log("Cloud save error:",err);
+  });
+ }
 }
 function updateProgress(){
  const percent=Math.round(completed.length/3*100);
@@ -104,6 +110,24 @@ function toggleExercise(btn){
 function addWater(){water++;save();updateWater();}
 function removeWater(){if(water>0)water--;save();updateWater();}
 updateProgress();updateWater();
+if(tg?.CloudStorage){
+ tg.CloudStorage.getItem(storageKey,(err,value)=>{
+  if(err)return;
+  if(value){
+   try{
+    const cloud=JSON.parse(value);
+    completed=Array.isArray(cloud.completed)?cloud.completed:[];
+    water=Number.isFinite(cloud.water)?cloud.water:0;
+   }catch(e){}
+  }else{
+   tg.CloudStorage.setItem(storageKey,JSON.stringify({completed,water}));
+  }
+  localStorage.setItem(storageKey,JSON.stringify({completed,water}));
+  updateProgress();
+  updateWater();
+ });
+}
+
 </script>
 </body>
 </html>
